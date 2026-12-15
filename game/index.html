@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moonlit Market — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="moon-badge" aria-hidden="true"></div>
+      <div>
+        <h1>Moonlit Market</h1>
+        <p>Spot the Difference</p>
+      </div>
+    </div>
+    <nav id="level-tabs" aria-label="Levels">
+      <button data-level="0" class="level-tab active">1 · Harbor Market</button>
+      <button data-level="1" class="level-tab">2 · Sakura Garden</button>
+      <button data-level="2" class="level-tab">3 · Festival Bakery</button>
+    </nav>
+    <div id="score-box">
+      <span class="score-label">SCORE</span>
+      <strong id="score">0</strong>
+      <span id="streak">streak ×0</span>
+    </div>
+  </header>
+
+  <section id="hud">
+    <div id="remaining-wrap">
+      <strong id="remaining">8</strong>
+      <span>differences<br>remaining</span>
+    </div>
+    <div id="progress-wrap">
+      <div id="progress-dots" aria-label="Found progress"></div>
+      <div id="found-label">Found 0 of 8 — click either picture where they differ</div>
+    </div>
+    <div class="hud-stat"><span>TIME</span><strong id="timer">0:00</strong></div>
+    <div class="hud-stat"><span>MISSES</span><strong id="misses">0</strong></div>
+    <div id="hud-buttons">
+      <button id="hint-btn">Hint (H) · 3</button>
+      <button id="pause-btn">Pause (P)</button>
+      <button id="restart-btn">Restart (R)</button>
+    </div>
+  </section>
+
+  <section id="stage">
+    <figure class="panel-wrap" id="wrap-left">
+      <canvas id="panel-left" width="560" height="420"></canvas>
+      <figcaption>ORIGINAL</figcaption>
+    </figure>
+    <div id="versus" aria-hidden="true">≠</div>
+    <figure class="panel-wrap" id="wrap-right">
+      <canvas id="panel-right" width="560" height="420"></canvas>
+      <figcaption>CHANGED</figcaption>
+    </figure>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <div id="overlay-stars">★★★</div>
+        <h2 id="overlay-title">Level complete!</h2>
+        <p id="overlay-text"></p>
+        <div id="overlay-buttons">
+          <button id="overlay-next">Next level →</button>
+          <button id="overlay-replay">Play again</button>
+        </div>
+      </div>
+    </div>
+    <div id="toast" hidden></div>
+  </section>
+
+  <footer id="help">
+    <span>🖱 Click a difference on either panel</span>
+    <span>⌨ Arrows move the lens · Enter marks</span>
+    <span><b>H</b> hint · <b>P</b> pause · <b>R</b> restart · <b>1–3</b> levels</span>
+    <span id="level-blurb"></span>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
